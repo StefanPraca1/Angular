@@ -1,0 +1,15 @@
+<div>
+  <h3>Random (max: {{ max }})</h3>
+
+  <button (click)="generate()">Wygeneruj liczbę</button>
+
+  <p *ngIf="currentValue !== null">
+    Wylosowana liczba: <strong>{{ currentValue }}</strong>
+  </p>
+
+  <p *ngIf="currentValue !== null"
+     [style.color]="messageColor">
+    {{ message }}
+  </p>
+</div>
+
