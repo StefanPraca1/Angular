@@ -1,18 +1,22 @@
-<h2>Szczegóły osoby</h2>
+<h1>Szczegóły osoby</h1>
 
-@if (!person) {
-  <p>Nie znaleziono osoby o id: {{ id }}</p>
+<p>
   <a routerLink="/">Wróć do listy</a>
-} @else {
-  <p><b>Imię:</b> {{ person.firstName }}</p>
-  <p><b>Nazwisko:</b> {{ person.familyName }}</p>
-  <p><b>Wiek:</b> {{ person.age }}</p>
+</p>
+
+<p *ngIf="loading">Ładowanie...</p>
+
+<p *ngIf="!loading && notFound">
+  Nie znaleziono osoby o podanym ID.
+</p>
+
+<ng-container *ngIf="!loading && !notFound && person as p">
+  <h2>{{ p.firstName }} {{ p.familyName }}</h2>
+
+  <p><b>Wiek:</b> {{ p.age }}</p>
 
   <h3>Adres</h3>
-  <p><b>Miasto:</b> {{ person.address.city }}</p>
-  <p><b>Ulica:</b> {{ person.address.street }}</p>
-  <p><b>Kod:</b> {{ person.address.postCode }}</p>
-
-  <a routerLink="/">Wróć do listy</a>
-}
-
+  <p><b>Miasto:</b> {{ p.address?.city }}</p>
+  <p><b>Ulica:</b> {{ p.address?.street }}</p>
+  <p><b>Kod:</b> {{ p.address?.postCode }}</p>
+</ng-container>

@@ -1,37 +1,48 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { finalize } from 'rxjs';
+
 import { Person } from '../person';
-import { PersonStorageService } from '../person-storage';
+import { PersonApi } from '../person-api';
 
 @Component({
   selector: 'app-details',
   standalone: true,
-  imports: [RouterLink],
+  imports: [CommonModule, RouterModule],
   templateUrl: './details.html',
-  styleUrl: './details.css',
+  styleUrl: './details.css'
 })
 export class DetailsComponent implements OnInit {
   person: Person | null = null;
-  id: number | null = null;
+  notFound = false;
+  loading = true;
 
-  constructor(
-    private route: ActivatedRoute,
-    private personService: PersonStorageService
-  ) {}
+  constructor(private route: ActivatedRoute, private api: PersonApi) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const rawId = params.get('id');
-      const index = rawId ? Number(rawId) : NaN;
+    const idParam = this.route.snapshot.paramMap.get('id');
+    const id = Number(idParam);
 
-      if (!Number.isFinite(index)) {
-        this.person = null;
-        this.id = null;
-        return;
-      }
+    if (!idParam || Number.isNaN(id)) {
+      this.notFound = true;
+      this.loading = false;
+      return;
+    }
 
-      this.id = index;
-      this.person = this.personService.getByIndex(index);
-    });
+    this.api
+      .getById(id)
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe({
+        next: (p) => {
+          this.person = p;
+          this.notFound = false;
+        },
+        error: (err) => {
+          console.error('DETAILS: błąd pobierania', err);
+          this.person = null;
+          this.notFound = true;
+        }
+      });
   }
 }

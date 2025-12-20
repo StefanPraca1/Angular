@@ -1,28 +1,36 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+
 import { Person } from '../person';
-import { PersonStorageService } from '../person-storage';
+import { PersonApi } from '../person-api';
 
 @Component({
   selector: 'app-add-person',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './add-person.html',
-  styleUrl: './add-person.css',
+  styleUrl: './add-person.css'
 })
 export class AddPersonComponent {
-  person: Person = {
-    address: {}
+  model: Person = {
+    firstName: '',
+    familyName: '',
+    age: undefined,
+    address: {
+      city: '',
+      street: '',
+      postCode: ''
+    }
   };
 
-  constructor(
-    private personService: PersonStorageService,
-    private router: Router
-  ) {}
+  constructor(private api: PersonApi, private router: Router) {}
 
   save(): void {
-    this.personService.add(this.person);
-    this.router.navigateByUrl('');
+    this.api.add(this.model).subscribe({
+      next: () => this.router.navigateByUrl('/'),
+      error: (err) => console.error('ADD: błąd zapisu', err)
+    });
   }
 }

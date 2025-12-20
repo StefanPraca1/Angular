@@ -1,38 +1,42 @@
-<h2>Dodaj osobę</h2>
+<h1>Dodaj osobę</h1>
 
-<div style="display:grid; gap:10px; max-width: 360px;">
-  <label>
-    Imię:
-    <input [(ngModel)]="person.firstName" name="firstName" />
+<p>
+  <label>Imię:
+    <input [(ngModel)]="model.firstName" />
   </label>
+</p>
 
-  <label>
-    Nazwisko:
-    <input [(ngModel)]="person.familyName" name="familyName" />
+<p>
+  <label>Nazwisko:
+    <input [(ngModel)]="model.familyName" />
   </label>
+</p>
 
-  <label>
-    Wiek:
-    <input type="number" [(ngModel)]="person.age" name="age" />
+<p>
+  <label>Wiek:
+    <input type="number" [(ngModel)]="model.age" />
   </label>
+</p>
 
-  <h3>Adres</h3>
+<h2>Adres</h2>
 
-  <label>
-    Miasto:
-    <input [(ngModel)]="person.address.city" name="city" />
+<p>
+  <label>Miasto:
+    <input [(ngModel)]="model.address.city" />
   </label>
+</p>
 
-  <label>
-    Ulica:
-    <input [(ngModel)]="person.address.street" name="street" />
+<p>
+  <label>Ulica:
+    <input [(ngModel)]="model.address.street" />
   </label>
+</p>
 
-  <label>
-    Kod pocztowy:
-    <input [(ngModel)]="person.address.postCode" name="postCode" />
+<p>
+  <label>Kod pocztowy:
+    <input [(ngModel)]="model.address.postCode" />
   </label>
+</p>
 
-  <button (click)="save()">Zapisz</button>
-</div>
-
+<button (click)="save()">Zapisz</button>
+<p><a routerLink="/">Wróć</a></p>
