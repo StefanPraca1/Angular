@@ -1,0 +1,44 @@
+.card {
+  max-width: 820px;      /* 1 dla mat-card */
+  margin: 18px auto;     /* 2 dla mat-card */
+  padding: 8px;
+}
+
+.addBtn {
+  margin: 10px 0 14px;
+}
+
+.empty {
+  opacity: 0.8;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  gap: 10px;
+}
+
+a[mat-stroked-button], button[mat-stroked-button] {
+  height: 40px;          /* 1 dla mat-button */
+  border-radius: 10px;   /* 2 dla mat-button */
+}

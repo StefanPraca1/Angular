@@ -1,0 +1,13 @@
+.topbar {
+  position: sticky;   /* 1 właściwość */
+  top: 0;             /* 2 właściwość */
+  z-index: 10;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.page {
+  padding: 16px;
+}

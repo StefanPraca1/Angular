@@ -1,32 +1,34 @@
-<h1>Lista osób</h1>
+<mat-card>
+  <mat-card-title>Lista osób</mat-card-title>
 
-<p>
-  <a routerLink="/add">Dodaj osobę</a>
-</p>
+  <mat-card-content>
+    <button mat-raised-button color="primary" routerLink="/add" class="addBtn">
+      Dodaj osobę
+    </button>
 
-<p *ngIf="loading">Ładowanie...</p>
-<p *ngIf="!loading && errorMsg">{{ errorMsg }}</p>
+    @if (people.length === 0) {
+      <p class="empty">Brak zapisanych osób.</p>
+    } @else {
+      <ul class="list">
+        @for (p of people; track $index) {
+          <li class="row">
+            <div class="left">
+              <div class="name">{{ p.firstName }} {{ p.familyName }}</div>
+              <div class="age">Wiek: {{ p.age }}</div>
+            </div>
 
-<!-- POBIERANIE DANYCH PRZEZ ASYNC PIPE -->
-<ng-container *ngIf="(people$ | async) as people">
+            <div class="right">
+              <a mat-stroked-button color="accent" [routerLink]="['/details', $index]">
+                Szczegóły
+              </a>
 
-  <p *ngIf="!loading && !errorMsg && people.length === 0">
-    Brak zapisanych osób.
-  </p>
-
-  <ul *ngIf="!loading && !errorMsg && people.length > 0">
-    <li *ngFor="let p of people; trackBy: trackById">
-      <b>{{ p.firstName }} {{ p.familyName }}</b>
-      (wiek: {{ p.age }})
-      —
-      <a [routerLink]="['/details', p.id]">Szczegóły</a>
-      |
-      <a href="#" (click)="$event.preventDefault(); deletePerson(p.id)">
-        Usuń
-      </a>
-    </li>
-  </ul>
-
- 
-
-</ng-container>
+              <button mat-stroked-button color="warn" (click)="delete($index)">
+                Usuń
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </mat-card-content>
+</mat-card>

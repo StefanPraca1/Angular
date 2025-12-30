@@ -1,0 +1,30 @@
+.card {
+  max-width: 620px;      /* 1 właściwość dla mat-card */
+  margin: 18px auto;     /* 2 właściwość dla mat-card */
+}
+
+.form {
+  padding-top: 8px;
+}
+
+.full {
+  width: 100%;           /* 1 właściwość dla mat-form-field */
+  margin-bottom: 12px;   /* 2 właściwość dla mat-form-field */
+}
+
+.section {
+  margin: 10px 0 6px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+button[mat-raised-button], a[mat-stroked-button] {
+  height: 42px;          /* 1 właściwość dla mat-button */
+  border-radius: 10px;   /* 2 właściwość dla mat-button */
+}

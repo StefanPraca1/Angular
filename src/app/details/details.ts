@@ -1,48 +1,40 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { finalize } from 'rxjs';
-
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Person } from '../person';
-import { PersonApi } from '../person-api';
+import { PersonStorageService } from '../person-storage';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+
 
 @Component({
   selector: 'app-details',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink, MatCardModule, MatButtonModule],
   templateUrl: './details.html',
-  styleUrl: './details.css'
+  styleUrl: './details.css',
 })
 export class DetailsComponent implements OnInit {
   person: Person | null = null;
-  notFound = false;
-  loading = true;
+  id: number | null = null;
 
-  constructor(private route: ActivatedRoute, private api: PersonApi) {}
+  constructor(
+    private route: ActivatedRoute,
+    private personService: PersonStorageService
+  ) {}
 
   ngOnInit(): void {
-    const idParam = this.route.snapshot.paramMap.get('id');
-    const id = Number(idParam);
+    this.route.paramMap.subscribe((params) => {
+      const rawId = params.get('id');
+      const index = rawId ? Number(rawId) : NaN;
 
-    if (!idParam || Number.isNaN(id)) {
-      this.notFound = true;
-      this.loading = false;
-      return;
-    }
+      if (!Number.isFinite(index)) {
+        this.person = null;
+        this.id = null;
+        return;
+      }
 
-    this.api
-      .getById(id)
-      .pipe(finalize(() => (this.loading = false)))
-      .subscribe({
-        next: (p) => {
-          this.person = p;
-          this.notFound = false;
-        },
-        error: (err) => {
-          console.error('DETAILS: błąd pobierania', err);
-          this.person = null;
-          this.notFound = true;
-        }
-      });
+      this.id = index;
+      this.person = this.personService.getByIndex(index);
+    });
   }
 }

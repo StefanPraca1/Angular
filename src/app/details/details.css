@@ -1,0 +1,15 @@
+.card {
+  max-width: 620px;   
+  margin: 18px auto;  
+}
+
+.section {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.backBtn {
+  margin-top: 12px;
+  height: 42px;       
+  border-radius: 10px;
+}

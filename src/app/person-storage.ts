@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Person } from './person';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PersonStorageService {
   private readonly key = 'people';
